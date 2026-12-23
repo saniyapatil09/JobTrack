@@ -3,6 +3,11 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import connectDB from "./config/db.js";
+import jobRoutes from "./routes/jobRoutes.js";
+import {
+  notFound,
+  errorHandler
+} from "./middleware/errorMiddleware.js";
 
 dotenv.config();
 
@@ -16,6 +21,11 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("JobTrack API is running successfully!");
 });
+
+app.use("/api/jobs", jobRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
 
 // Start server
 const PORT = process.env.PORT || 5000;
